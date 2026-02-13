@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise MSI & Appraisal System</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="login-view" class="login-container">
+        <div class="login-card glass-panel">
+            <div class="brand-large">
+                <i class="fa-solid fa-chart-line"></i> HR<span class="highlight">NEXUS</span>
+            </div>
+            <p class="login-subtitle">YouTube/@atanuS4_Enterprise Performance Management System</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="userid" placeholder="User ID" required value="admin@wipro.com">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" placeholder="Password" required value="password123">
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    SECURE LOGIN <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Protected by Enterprise Grade Security</p>
+                <p>Version 2.0.4 | © 2026 AtanuS4</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="processing-overlay" class="hidden">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 class="neon-text-pulse">CALCULATING ENTERPRISE RATINGS</h2>
+            <p id="process-status">Analyzing 12-month performance metrics...</p>
+            <div class="progress-bar-wrapper">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden"> <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-chart-line"></i> HR<span class="highlight">NEXUS</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('home-view')">
+                    <i class="fa-solid fa-house"></i> Home Dashboard
+                </button>
+                <button class="nav-btn" onclick="switchTab('rating-view')">
+                    <i class="fa-solid fa-users-viewfinder"></i> Rating Console
+                </button>
+                <button class="nav-btn" onclick="switchTab('salary-view')">
+                    <i class="fa-solid fa-money-bill-transfer"></i> MSI Release
+                </button>
+            </nav>
+            <div class="system-status">
+                <span class="status-dot"></span> System Online
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="stats-dashboard">
+                <div class="stat-card">
+                    <label>Total Employees</label>
+                    <input type="number" id="total-employees-input" value="500" min="10" max="2000">
+                </div>
+                <div class="stat-card">
+                    <label>Gross Revenue</label>
+                    <h3 class="money">$120.5M</h3>
+                </div>
+                <div class="stat-card">
+                    <label>MSI Budget Pool</label>
+                    <h3 class="money" id="budget-display">$2.5M</h3>
+                </div>
+                <div class="stat-card">
+                    <label>Projected Cost</label>
+                    <h3 class="money" id="projected-cost">$0.00</h3>
+                </div>
+                <div class="stat-card">
+                    <label>Budget Variance</label>
+                    <h3 id="budget-variance" class="neutral">--</h3>
+                </div>
+            </header>
+
+            <section id="home-view" class="view-section active">
+                <div class="hero-slider">
+                    <div class="slide active-slide">
+                        <div class="slide-content">
+                            <h1>Welcome to <span class="highlight">Atanu_HR NEXUS</span></h1>
+                            <p>The Future of Workforce Management & Analytics</p>
+                            <div class="brand-tag">Powered by @AtanuS4</div>
+                        </div>
+                        <div class="slide-bg bg-1"></div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h1>AI-Driven Insights</h1>
+                            <p>Automated Bell Curve Normalization in Seconds</p>
+                            <a href="https://youtube.com/@atanuS4" target="_blank" class="btn-primary" style="display:inline-block; text-decoration:none;">Watch Demo</a>
+                        </div>
+                        <div class="slide-bg bg-2"></div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h1>Seamless MSI Release</h1>
+                            <p>One-Click Salary Letter Distribution System</p>
+                        </div>
+                        <div class="slide-bg bg-3"></div>
+                    </div>
+                </div>
+
+                <div class="quick-stats-row">
+                    <div class="glass-panel stat-box">
+                        <i class="fa-brands fa-youtube icon-large"></i>
+                        <h3>Subscribe</h3>
+                        <p>Join the Tech Revolution on YouTube/@AtanuS4</p>
+                    </div>
+                    <div class="glass-panel stat-box">
+                        <i class="fa-solid fa-server icon-large"></i>
+                        <h3>99.9% Uptime</h3>
+                        <p>Enterprise Server Status: Online</p>
+                    </div>
+                    <div class="glass-panel stat-box">
+                        <i class="fa-solid fa-shield-halved icon-large"></i>
+                        <h3>Secure</h3>
+                        <p>End-to-End Encryption Enabled</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rating-view" class="view-section hidden">
+                <div class="config-panel glass-panel">
+                    <div class="config-header">
+                        <h4><i class="fa-solid fa-sliders"></i> Bell Curve Configuration</h4>
+                        <span class="note">Sum must equal 100%</span>
+                    </div>
+                    
+                    <div class="distribution-inputs">
+                        <div class="input-group tier-a">
+                            <label>A5 (Top)</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-a5" class="dist-input" value="10">
+                                <span class="percent">%</span>
+                            </div>
+                            <span class="count-display" id="count-a5">50 HC</span>
+                        </div>
+                        <div class="input-group tier-b">
+                            <label>B4</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-b4" class="dist-input" value="25">
+                                <span class="percent">%</span>
+                            </div>
+                            <span class="count-display" id="count-b4">125 HC</span>
+                        </div>
+                        <div class="input-group tier-c">
+                            <label>C3</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-c3" class="dist-input" value="50">
+                                <span class="percent">%</span>
+                            </div>
+                            <span class="count-display" id="count-c3">250 HC</span>
+                        </div>
+                        <div class="input-group tier-d">
+                            <label>D2</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-d2" class="dist-input" value="10">
+                                <span class="percent">%</span>
+                            </div>
+                            <span class="count-display" id="count-d2">50 HC</span>
+                        </div>
+                        <div class="input-group tier-e">
+                            <label>E1 (Low)</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="input-e1" class="dist-input" value="5">
+                                <span class="percent">%</span>
+                            </div>
+                            <span class="count-display" id="count-e1">25 HC</span>
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                         <div id="validation-msg" class="validation-msg">Total: 100%</div>
+                         <button id="btn-generate" class="btn-primary" onclick="startRatingProcess()">
+                            <i class="fa-solid fa-bolt"></i> Generate AI Ratings
+                         </button>
+                    </div>
+                </div>
+
+                <div class="table-container glass-panel">
+                    <table id="employee-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>ID</th>
+                                <th>Dept / Loc</th>
+                                <th class="sortable" onclick="sortTable('manager')">Manager <i class="fa-solid fa-sort"></i></th>
+                                <th class="sortable" onclick="sortTable('average')">Grand Avg <i class="fa-solid fa-sort"></i></th>
+                                <th>Final Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="salary-view" class="view-section hidden">
+                <div class="release-controls glass-panel">
+                    <div class="release-stats">
+                        <div class="stat">
+                            <label>Letters Pending</label>
+                            <h2 id="letters-pending">0</h2>
+                        </div>
+                        <div class="stat">
+                            <label>Letters Sent</label>
+                            <h2 id="letters-sent" class="success-text">0</h2>
+                        </div>
+                    </div>
+                    <button id="btn-release" class="btn-danger" onclick="startLetterRelease()">
+                        <i class="fa-solid fa-paper-plane"></i> Release All MSI Letters
+                    </button>
+                </div>
+
+                <div class="table-container glass-panel">
+                    <div id="release-complete-msg" class="hidden full-center-msg">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <h2>All Letters Released Successfully</h2>
+                        <p>Annual Appraisal Cycle Complete.</p>
+                    </div>
+
+                    <table id="salary-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>ID</th>
+                                <th>Rating</th>
+                                <th>Current Salary</th>
+                                <th>Hike %</th>
+                                <th>Rev. Salary</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salary-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
